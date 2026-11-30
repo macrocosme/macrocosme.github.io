@@ -1488,25 +1488,21 @@
 					width: 100%;
 					height: 100%;
 					margin-left: 6.5em;
-          margin-top: 1.20em;
+					display: flex;
+					flex-direction: column;
+					justify-content: center;
 				}
 
 					#me header > h1 {
-						position: absolute;
-						left: 0;
-						/* bottom: 62.5%; */
-						bottom: 50%;
 						margin: 0;
+						line-height: 1.1em;
 					}
 
 					#me header > p {
-						position: absolute;
-						left: 0;
-						/* top: 42.5%; */
-						top: 50%;
 						font-size: 1.3em;
 						letter-spacing: -0.015em;
-						margin-top: 0;
+						line-height: 1.3em;
+						margin: 0.6em 0 0 0;
 					}
 
 					#me header > p.affiliation {
@@ -1682,6 +1678,10 @@
 
 				#me header > p {
 					font-size: 1.25em;
+				}
+
+				#me a {
+					color: #777;
 				}
 
 		/* Footer */
