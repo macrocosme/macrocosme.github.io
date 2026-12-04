@@ -317,7 +317,7 @@
 		margin-left: 8.33333%;
 	}
 
-	@media screen and (min-width: 737px) {
+	@media screen and (min-width: 737px) and (min-height: 501px) {
 
 		.row > * {
 			padding: 25px 0 0 25px;
@@ -532,7 +532,7 @@
 
 	}
 
-	@media screen and (max-width: 736px) {
+	@media screen and (max-width: 736px), screen and (max-height: 500px) {
 
 		.row > * {
 			padding: 15px 0 0 15px;
@@ -1093,6 +1093,19 @@
 		color: #000000;
 	}
 
+	#contact a {
+		color: #000000;
+	}
+
+	#about .portrait {
+		float: right;
+		width: 170px;
+		height: 170px;
+		border-radius: 50%;
+		object-fit: cover;
+		margin: 0.3em 0 1em 2em;
+	}
+
 /* Panels */
 
 	#main {
@@ -1208,7 +1221,7 @@
 
 /* Desktop */
 
-	@media screen and (min-width: 737px) {
+	@media screen and (min-width: 737px) and (min-height: 501px) {
 
 		/* Basic */
 
@@ -1533,7 +1546,7 @@
 
 /* Mobile */
 
-	@media screen and (max-width: 736px) {
+	@media screen and (max-width: 736px), screen and (max-height: 500px) {
 
 		/* Basic */
 
@@ -1699,5 +1712,115 @@
 					#footer .copyright li:before {
 						display: none;
 					}
+
+	}
+
+/* Phone refinements (added 2026-12-01) */
+
+	@media screen and (max-width: 736px), screen and (max-height: 500px) {
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		/* Background fixed to the screen, so it does not stretch with the page */
+			body {
+				background-image: none;
+			}
+
+			body::before {
+				content: '';
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100vh;
+				height: 100lvh;
+				z-index: -1;
+				background-image: url("images/overlay.png"), url("images/background.png");
+				background-repeat: repeat, no-repeat;
+				background-size: auto, cover;
+				background-position: top left, center center;
+			}
+
+		/* Sticky single-row menu */
+			#nav {
+				position: -webkit-sticky;
+				position: sticky;
+				top: 0;
+				z-index: 100;
+				margin: -7px -7px 20px -7px;
+				padding: 4px 0;
+				white-space: nowrap;
+				background: rgba(245, 245, 245, 0.95);
+				box-shadow: 0px 1px 0px 0px rgba(0, 0, 0, 0.1);
+			}
+
+				#nav a {
+					font-size: 1.5em;
+					margin: 0 0.4em;
+				}
+
+			.panel {
+				scroll-margin-top: 4em;
+			}
+
+		/* One panel at a time (see assets/js/mobile-panels.js) */
+			#main > .panel.m-hidden {
+				display: none;
+			}
+
+			#nav a.active {
+				opacity: 1;
+			}
+
+		/* Portrait floated right, about a third of the width, text wraps around it */
+			#about .portrait {
+				float: right;
+				width: 34%;
+				height: auto;
+				aspect-ratio: 1 / 1;
+				margin: 0.35em 0 0.5em 1em;
+			}
+
+		/* Left-aligned text avoids wide word gaps */
+			#main .panel .preamble {
+				text-align: left;
+			}
+
+		/* Tighter top panel */
+			#me header {
+				padding-top: 0.5em;
+				margin-bottom: 0;
+			}
+
+		/* Swipeable highlights */
+			#highlights .row {
+				display: flex;
+				flex-wrap: nowrap;
+				overflow-x: auto;
+				scroll-snap-type: x mandatory;
+				-webkit-overflow-scrolling: touch;
+				scrollbar-width: none;
+				gap: 10px;
+				margin: 0;
+				padding-bottom: 4px;
+			}
+
+				#highlights .row::-webkit-scrollbar {
+					display: none;
+				}
+
+				#highlights .row > p {
+					flex: 0 0 88%;
+					scroll-snap-align: center;
+					margin: 0;
+					padding: 0;
+				}
+
+				#highlights .row > p img {
+					display: block;
+					border: 1px solid rgba(0, 0, 0, 0.1);
+				}
 
 	}

@@ -31,8 +31,8 @@
 
 		skel
 			.breakpoints({
-				desktop: '(min-width: 737px)',
-				mobile: '(max-width: 736px)'
+				desktop: '(min-width: 737px) and (min-height: 501px)',
+				mobile: '(max-width: 736px), (max-height: 500px)'
 			})
 			.viewport({
 				breakpoints: {
